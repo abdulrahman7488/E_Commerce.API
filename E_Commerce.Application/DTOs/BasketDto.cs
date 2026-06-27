@@ -1,0 +1,16 @@
+namespace E_Commerce.Application.DTOs;
+
+public class CustomerBasketDto
+{
+    public string Id { get; set; } = string.Empty;
+    public ICollection<BasketItemDto> Items { get; set; } = new List<BasketItemDto>();
+}
+
+public class BasketItemDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string PictureUrl { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public int Quantity { get; set; }
+}
