@@ -8,8 +8,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StackExchange.Redis;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-
 
 namespace E_Commerce.Infrastructure.Extensions;
 
@@ -49,6 +47,7 @@ public static class InfrastructureExtensions
         // Repositories & Services
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IBasketRepository, BasketRepository>();
+        services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<TokenService>();
 
         return services;
