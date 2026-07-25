@@ -1,4 +1,5 @@
 using E_Commerce.Domain.Entities;
+using E_Commerce.Domain.Entities.OrderAggregate;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 
@@ -8,7 +9,8 @@ public static class StoreDbContextSeed
 {
     public static async Task SeedAsync(StoreDbContext dbContext)
     {
-        var basePath = Path.Combine(Directory.GetCurrentDirectory(), "../E_Commerce.Infrastructure/Data/Seeding");
+        var basePath = Path.Combine(Directory.GetCurrentDirectory(),
+            "../E_Commerce.Infrastructure/Data/Seeding");
 
         if (!dbContext.ProductBrands.Any())
         {
@@ -39,6 +41,19 @@ public static class StoreDbContextSeed
             if (products is not null)
             {
                 await dbContext.Products.AddRangeAsync(products);
+                await dbContext.SaveChangesAsync();
+            }
+        }
+
+        if (!dbContext.DeliveryMethods.Any())
+        {
+            var deliveryJson = await File.ReadAllTextAsync(Path.Combine(basePath, "delivery.json"));
+            var deliveries = JsonSerializer.Deserialize<List<DeliveryMethod>>(
+                deliveryJson,
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (deliveries is not null)
+            {
+                await dbContext.DeliveryMethods.AddRangeAsync(deliveries);
                 await dbContext.SaveChangesAsync();
             }
         }

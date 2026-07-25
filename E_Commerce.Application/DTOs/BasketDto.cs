@@ -4,6 +4,9 @@ public class CustomerBasketDto
 {
     public string Id { get; set; } = string.Empty;
     public ICollection<BasketItemDto> Items { get; set; } = new List<BasketItemDto>();
+    public int? DeliveryMethodId { get; set; }
+    public string? PaymentIntentId { get; set; }
+    public string? ClientSecret { get; set; }
 }
 
 public class BasketItemDto

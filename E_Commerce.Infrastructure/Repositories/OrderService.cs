@@ -45,11 +45,11 @@ public class OrderService : IOrderService
             {
                 ProductItemOrdered = new ProductItemOrdered
                 {
-                    ProductId   = product.Id,
+                    ProductId = product.Id,
                     ProductName = product.Name,
-                    PictureUrl  = product.PictureUrl
+                    PictureUrl = product.PictureUrl
                 },
-                Price    = product.Price,
+                Price = product.Price,
                 Quantity = item.Quantity
             });
         }
@@ -66,12 +66,13 @@ public class OrderService : IOrderService
         // 5. Create & Save Order
         var order = new Order
         {
-            UserEmail        = userEmail,
-            ShippingAddress  = shippingAddress,
+            UserEmail = userEmail,
+            ShippingAddress = shippingAddress,
             DeliveryMethodId = deliveryMethodId,
-            DeliveryMethod   = deliveryMethod,
-            Items            = orderItems,
-            SubTotal         = subTotal
+            DeliveryMethod = deliveryMethod,
+            Items = orderItems,
+            SubTotal = subTotal,
+            PaymentIntentId = basket.PaymentIntentId   // ← من الـ Basket
         };
 
         _unitOfWork.GetRepository<Order, int>().Add(order);
